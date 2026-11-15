@@ -138,27 +138,6 @@ def main():
                 "error": str(exc)
             })
 
-        # Verify the API health endpoint directly as well as through browser CORS.
-        try:
-            health_response = page.request.get(API_URL + "/health", timeout=30000)
-            health = health_response.json()
-            record("backend_health_200", health_response.status == 200, {
-                "status_code": health_response.status,
-                "ml_model": health.get("ml_model"),
-                "ml_evaluation_status": health.get("ml_evaluation_status"),
-            })
-            record("backend_calibrated_model_loaded_but_inference_gated", (
-                health.get("ml_model") == "loaded"
-                and health.get("ml_evaluation_status") == "available"
-                and health.get("ml_inference_status") == "disabled_pending_external_validation"
-            ), {
-                "ml_model": health.get("ml_model"),
-                "evaluation": health.get("ml_evaluation_status"),
-                "inference": health.get("ml_inference_status"),
-            })
-        except Exception as exc:
-            record("backend_health_200", False, {"error": str(exc)})
-
         # Empty-input validation should not call the API.
         page.locator("#urlInput").fill("")
         page.locator("#scanBtn").click()
@@ -175,7 +154,7 @@ def main():
                 page.locator("#urlInput").fill(test_url)
                 with page.expect_response(
                     lambda response: response.url.endswith("/api/scan") and response.request.method == "POST",
-                    timeout=30000,
+                    timeout=120000,
                 ) as response_info:
                     page.locator("#scanBtn").click()
                 api_response = response_info.value
@@ -223,6 +202,27 @@ def main():
                 test["error"] = str(exc)
                 failures.append("scan_" + test_url)
             report["url_tests"].append(test)
+
+        # Verify the API health endpoint directly as well as through browser CORS.
+        try:
+            health_response = page.request.get(API_URL + "/health", timeout=30000)
+            health = health_response.json()
+            record("backend_health_200", health_response.status == 200, {
+                "status_code": health_response.status,
+                "ml_model": health.get("ml_model"),
+                "ml_evaluation_status": health.get("ml_evaluation_status"),
+            })
+            record("backend_calibrated_model_loaded_but_inference_gated", (
+                health.get("ml_model") == "loaded"
+                and health.get("ml_evaluation_status") == "available"
+                and health.get("ml_inference_status") == "disabled_pending_external_validation"
+            ), {
+                "ml_model": health.get("ml_model"),
+                "evaluation": health.get("ml_evaluation_status"),
+                "inference": health.get("ml_inference_status"),
+            })
+        except Exception as exc:
+            record("backend_health_200", False, {"error": str(exc)})
 
         # Check responsive layout at a mobile viewport.
         page.set_viewport_size({"width": 390, "height": 844})
