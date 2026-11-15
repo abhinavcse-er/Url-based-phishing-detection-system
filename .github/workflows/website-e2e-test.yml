@@ -40,9 +40,9 @@ jobs:
           python -m pip install playwright
           python -m playwright install --with-deps chromium
 
-      - name: Test the published GitHub Pages website
+      - name: Test the live Netlify website
         env:
-          PHISHING_SITE_URL: https://abhinavcse-er.github.io/Url-based-phishing-detection-system/
+          PHISHING_SITE_URL: https://detectphishing.netlify.app/
           PHISHING_API_BASE: https://phishing-backend-2kib.onrender.com
         run: python scripts/website_e2e_test.py
 
