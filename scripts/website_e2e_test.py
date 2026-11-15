@@ -78,6 +78,27 @@ def main():
             "configured_api": page.evaluate("window.PHISHING_API_BASE")
         })
 
+        # Verify the published frontend asset includes the cold-start recovery
+        # handler, rather than passing only because Render happened to be warm.
+        try:
+            app_response = page.request.get(SITE_URL.rstrip("/") + "/app.js", timeout=30000)
+            app_source = app_response.text()
+            has_cold_start_handler = (
+                "async function waitForBackend()" in app_source
+                and "STARTUP_TIMEOUT_MS = 100000" in app_source
+                and 'API_BASE + "/health"' in app_source
+            )
+            record("published_frontend_has_cold_start_handler", (
+                app_response.status == 200 and has_cold_start_handler
+            ), {
+                "http_status": app_response.status,
+                "cold_start_handler_present": has_cold_start_handler,
+            })
+        except Exception as exc:
+            record("published_frontend_has_cold_start_handler", False, {
+                "error": str(exc)
+            })
+
         verification_section = page.locator("#verification")
         record("public_verification_section_present", verification_section.count() == 1 and verification_section.is_visible())
         verification_links = verification_section.locator("a").evaluate_all(
