@@ -1,0 +1,38 @@
+name: V6 PhiUSIIL development training (manual)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ml-model-v6-development
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+      - name: Compile and run tests
+        run: |
+          python -m compileall -q train_model_v6.py train_model_v5.py train_model_v4.py
+          python -m unittest discover -s tests -v
+      - name: Train development-only V6 candidates
+        run: python train_model_v6.py
+      - name: Upload development metrics and model artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: phishguard-v6-development-model
+          path: |
+            models/v6/phiusiil_v6_metrics.json
+            models/v6/phiusiil_v6_development.joblib
+          retention-days: 30
