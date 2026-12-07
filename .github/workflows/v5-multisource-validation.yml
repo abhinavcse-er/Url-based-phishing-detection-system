@@ -4,12 +4,14 @@ on:
   push:
     branches:
       - ml-model-v5-multisource
+      - ml-v5-error-analysis
     paths:
       - "train_model.py"
       - "train_model_v4.py"
       - "train_model_v5.py"
       - "evaluate_external.py"
       - "evaluate_external_v5.py"
+      - "analyze_external_errors_v5.py"
       - "url_features.py"
       - "tests/**"
       - ".github/workflows/v5-multisource-validation.yml"
@@ -44,7 +46,7 @@ jobs:
 
       - name: Compile V5 and run regression tests
         run: |
-          python -m compileall -q server.py train_model.py train_model_v4.py train_model_v5.py url_features.py evaluate_external.py evaluate_external_v5.py
+          python -m compileall -q server.py train_model.py train_model_v4.py train_model_v5.py url_features.py evaluate_external.py evaluate_external_v5.py analyze_external_errors_v5.py
           python -m unittest discover -s tests -v
 
       - name: Train V5 from pinned development sources only
@@ -102,6 +104,32 @@ jobs:
             --min-recall 0.80 \
             --output v5_phishtank_external_report.json
 
+      - name: Generate aggregate error diagnostics (analysis only)
+        if: always() && hashFiles('models/v5/url_phishing_model.joblib') != ''
+        run: |
+          python analyze_external_errors_v5.py \
+            --dataset /tmp/phishguard-v5-evaluation/test_url_metadata.csv.gz \
+            --url-column url \
+            --label-column source_label \
+            --phishing-label phish \
+            --benign-label benign \
+            --source-training-csv /tmp/phishguard-v5-evaluation/PhishFusion.csv \
+            --source-training-csv /tmp/phishguard-v5-evaluation/ebbu2017.csv \
+            --source-training-csv /tmp/phishguard-v5-evaluation/phishstorm.csv \
+            --model models/v5/url_phishing_model.joblib \
+            --output v5_phreshphish_error_analysis.json
+          python analyze_external_errors_v5.py \
+            --dataset /tmp/phishguard-v5-evaluation/PhishTank.csv \
+            --url-column url \
+            --label-column phishing \
+            --phishing-label 1 \
+            --benign-label 0 \
+            --source-training-csv /tmp/phishguard-v5-evaluation/PhishFusion.csv \
+            --source-training-csv /tmp/phishguard-v5-evaluation/ebbu2017.csv \
+            --source-training-csv /tmp/phishguard-v5-evaluation/phishstorm.csv \
+            --model models/v5/url_phishing_model.joblib \
+            --output v5_phishtank_error_analysis.json
+
       - name: Print release-gate outcomes
         if: always()
         run: |
@@ -134,6 +162,8 @@ jobs:
           name: phishguard-v5-multisource-validation
           path: |
             models/v5/training_metrics.json
+            v5_phreshphish_error_analysis.json
+            v5_phishtank_error_analysis.json
             v5_phreshphish_external_report.json
             v5_phishtank_external_report.json
           if-no-files-found: warn
