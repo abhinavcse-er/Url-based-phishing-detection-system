@@ -72,10 +72,11 @@ or CI success must never approve or enable production inference.
 
 - [x] Create an isolated V6 development branch from the merged V5 branch.
 - [x] Record the V6 experiment protocol and data boundaries.
-- [x] Screen candidate development-only corpora and document provenance/licensing risks.\n- [ ] Obtain, audit, and pin approved development-only corpora with checksums (PhiUSIIL audit script/workflow added; audit run and manual approval pending).
+- [x] Screen candidate development-only corpora and document provenance/licensing risks.\n- [x] Obtain and audit a candidate development-only corpus with checksums (PhiUSIIL audit workflow succeeded; human approval remains pending).
+- [ ] Complete human review of PhiUSIIL; no training until the decision is recorded in `docs/V6_PHIUSIIL_MANUAL_REVIEW.md`.
 - [ ] Implement a versioned V6 feature schema and edge-case tests.
 - [ ] Implement V6 grouped training, calibration, validation threshold selection,
-      and source-wise reporting.
+      and source-wise reporting (design in `docs/V6_GROUPED_PIPELINE_SPEC.md`).
 - [ ] Run development-only experiments and inspect errors without opening the
       sealed V5 external holdouts.
 - [ ] Arrange a fresh independent external cohort and review its provenance
@@ -83,5 +84,6 @@ or CI success must never approve or enable production inference.
 
 ## Current state
 
-This initial commit is a research-plan milestone only. It does not modify the
-live API, frontend, V5 model, release flags, or production scanner.
+The PhiUSIIL audit completed successfully, but human dataset approval is pending.
+No V6 model has been trained. These documents do not modify the live API, frontend,
+V5 model, release flags, or production scanner.
