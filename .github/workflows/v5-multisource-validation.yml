@@ -107,27 +107,27 @@ jobs:
       - name: Generate aggregate error diagnostics (analysis only)
         if: always() && hashFiles('models/v5/url_phishing_model.joblib') != ''
         run: |
-          python analyze_external_errors_v5.py \\
-            --dataset /tmp/phishguard-v5-evaluation/test_url_metadata.csv.gz \\
-            --url-column url \\
-            --label-column source_label \\
-            --phishing-label phish \\
-            --benign-label benign \\
-            --source-training-csv /tmp/phishguard-v5-evaluation/PhishFusion.csv \\
-            --source-training-csv /tmp/phishguard-v5-evaluation/ebbu2017.csv \\
-            --source-training-csv /tmp/phishguard-v5-evaluation/phishstorm.csv \\
-            --model models/v5/url_phishing_model.joblib \\
+          python analyze_external_errors_v5.py \
+            --dataset /tmp/phishguard-v5-evaluation/test_url_metadata.csv.gz \
+            --url-column url \
+            --label-column source_label \
+            --phishing-label phish \
+            --benign-label benign \
+            --source-training-csv /tmp/phishguard-v5-evaluation/PhishFusion.csv \
+            --source-training-csv /tmp/phishguard-v5-evaluation/ebbu2017.csv \
+            --source-training-csv /tmp/phishguard-v5-evaluation/phishstorm.csv \
+            --model models/v5/url_phishing_model.joblib \
             --output v5_phreshphish_error_analysis.json
-          python analyze_external_errors_v5.py \\
-            --dataset /tmp/phishguard-v5-evaluation/PhishTank.csv \\
-            --url-column url \\
-            --label-column phishing \\
-            --phishing-label 1 \\
-            --benign-label 0 \\
-            --source-training-csv /tmp/phishguard-v5-evaluation/PhishFusion.csv \\
-            --source-training-csv /tmp/phishguard-v5-evaluation/ebbu2017.csv \\
-            --source-training-csv /tmp/phishguard-v5-evaluation/phishstorm.csv \\
-            --model models/v5/url_phishing_model.joblib \\
+          python analyze_external_errors_v5.py \
+            --dataset /tmp/phishguard-v5-evaluation/PhishTank.csv \
+            --url-column url \
+            --label-column phishing \
+            --phishing-label 1 \
+            --benign-label 0 \
+            --source-training-csv /tmp/phishguard-v5-evaluation/PhishFusion.csv \
+            --source-training-csv /tmp/phishguard-v5-evaluation/ebbu2017.csv \
+            --source-training-csv /tmp/phishguard-v5-evaluation/phishstorm.csv \
+            --model models/v5/url_phishing_model.joblib \
             --output v5_phishtank_error_analysis.json
 
       - name: Print release-gate outcomes
