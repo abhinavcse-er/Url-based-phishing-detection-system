@@ -73,10 +73,10 @@ or CI success must never approve or enable production inference.
 - [x] Create an isolated V6 development branch from the merged V5 branch.
 - [x] Record the V6 experiment protocol and data boundaries.
 - [x] Screen candidate development-only corpora and document provenance/licensing risks.\n- [x] Obtain and audit a candidate development-only corpus with checksums (PhiUSIIL audit workflow succeeded; human approval remains pending).
-- [ ] Complete human review of PhiUSIIL; no training until the decision is recorded in `docs/V6_PHIUSIIL_MANUAL_REVIEW.md`.
-- [ ] Implement a versioned V6 feature schema and edge-case tests.
-- [ ] Implement V6 grouped training, calibration, validation threshold selection,
-      and source-wise reporting (design in `docs/V6_GROUPED_PIPELINE_SPEC.md`).
+- [x] Record human approval for PhiUSIIL development/training only in `docs/V6_PHIUSIIL_MANUAL_REVIEW.md`.
+- [x] Implement versioned URL-only V6 feature schema, candidate baselines, and edge-case tests.
+- [x] Implement V6 grouped training, calibration, validation threshold selection,
+      and source-wise reporting in `train_model_v6.py` (single source: PhiUSIIL).
 - [ ] Run development-only experiments and inspect errors without opening the
       sealed V5 external holdouts.
 - [ ] Arrange a fresh independent external cohort and review its provenance
