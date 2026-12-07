@@ -180,10 +180,10 @@ def component_tokens(value: str) -> list[str]:
     for label in host.split("."):
         if label:
             tokens.extend("host:" + token for token in re.findall(r"[a-z0-9-]+", label))
-    tokens.extend("path:" + token for token in re.findall(r"[^\\W_]+", path))
+    tokens.extend("path:" + token for token in re.findall(r"[^\W_]+", path))
     for key, val in query_pairs:
-        tokens.extend("qkey:" + token for token in re.findall(r"[^\\W_]+", key.lower()))
-        tokens.extend("qval:" + token for token in re.findall(r"[^\\W_]+", val.lower()))
+        tokens.extend("qkey:" + token for token in re.findall(r"[^\W_]+", key.lower()))
+        tokens.extend("qval:" + token for token in re.findall(r"[^\W_]+", val.lower()))
     if parsed.scheme:
         tokens.append("scheme:" + parsed.scheme.lower())
     try:
