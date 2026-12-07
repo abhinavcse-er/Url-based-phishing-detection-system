@@ -42,10 +42,10 @@ The audit compared PhiUSIIL with pinned V5 development sources only. It did not 
 - [ ] Confirm approval, if granted, is for V6 development only—not production release.
 
 ## Human decision — intentionally pending
-- Reviewer: **PENDING**
-- Review date (UTC): **PENDING**
-- Decision: **PENDING — DO NOT TRAIN**
-- Rationale / conditions: **PENDING**
+- Reviewer: **Abhinav Kumar**
+- Review date: **2026-12-07**
+- Decision: **APPROVE_FOR_V6_DEVELOPMENT_ONLY**
+- Rationale / conditions: Approved for V6 development/training only, based on the completed automated audit. Preserve all URL/domain overlap exclusions, URL-only input restrictions, domain-disjoint splits, and sealed external holdouts. This approval does not approve production inference.
 
 Allowed decisions: `APPROVE_FOR_V6_DEVELOPMENT_ONLY`, `REJECT`, or `REQUEST_MORE_EVIDENCE`.
 
