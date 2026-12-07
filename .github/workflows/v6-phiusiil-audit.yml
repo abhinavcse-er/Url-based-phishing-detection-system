@@ -1,6 +1,13 @@
 name: V6 PhiUSIIL dataset audit
 
 on:
+  push:
+    branches:
+      - ml-model-v6-development
+    paths:
+      - 'audit_phiusiil_v6.py'
+      - 'train_model_v5.py'
+      - '.github/workflows/v6-phiusiil-audit.yml'
   workflow_dispatch:
 
 permissions:
