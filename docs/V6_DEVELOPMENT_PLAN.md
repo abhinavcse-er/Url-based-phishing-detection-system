@@ -72,7 +72,7 @@ or CI success must never approve or enable production inference.
 
 - [x] Create an isolated V6 development branch from the merged V5 branch.
 - [x] Record the V6 experiment protocol and data boundaries.
-- [x] Screen candidate development-only corpora and document provenance/licensing risks.\n- [ ] Obtain, audit, and pin approved development-only corpora with checksums.
+- [x] Screen candidate development-only corpora and document provenance/licensing risks.\n- [ ] Obtain, audit, and pin approved development-only corpora with checksums (PhiUSIIL audit script/workflow added; audit run and manual approval pending).
 - [ ] Implement a versioned V6 feature schema and edge-case tests.
 - [ ] Implement V6 grouped training, calibration, validation threshold selection,
       and source-wise reporting.
