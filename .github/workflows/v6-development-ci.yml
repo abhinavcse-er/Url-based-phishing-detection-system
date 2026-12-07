@@ -1,6 +1,16 @@
 name: V6 development pipeline checks
 
 on:
+  pull_request:
+    branches:
+      - ml-model-v6-development
+    paths:
+      - 'train_model_v6.py'
+      - 'tests/test_model_v6.py'
+      - 'train_model_v5.py'
+      - 'train_model_v4.py'
+      - 'url_features.py'
+      - '.github/workflows/v6-development-ci.yml'
   push:
     branches:
       - ml-model-v6-development
