@@ -3,7 +3,7 @@ name: V6 development pipeline checks
 on:
   pull_request:
     branches:
-      - ml-model-v6-development
+      - ml-model-v5-multisource
     paths:
       - 'train_model_v6.py'
       - 'tests/test_model_v6.py'
