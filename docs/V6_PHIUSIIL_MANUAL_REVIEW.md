@@ -1,6 +1,6 @@
 # PhiUSIIL V6 manual review record
 
-Status: **REVIEW REQUIRED — NOT APPROVED FOR TRAINING**
+Status: **APPROVED FOR V6 DEVELOPMENT ONLY — NOT FOR PRODUCTION**
 
 This record documents the completed automated audit and provides the human approval checklist. A commit of this document does not approve the dataset.
 
@@ -27,7 +27,7 @@ Workflow: https://github.com/abhinavcse-er/Url-based-phishing-detection-system/a
 - Archive SHA-256: `0a639fd03aea6308c5b1c10c92aa23c2ce1505447a9137271865cd0badc9a59a`.
 - CSV SHA-256: `a236549cd369cd80bd478ff8e1779cbf44c58d5c3f79f7a51a1adbed7d06d1c6`.
 
-The audit compared PhiUSIIL with pinned V5 development sources only. It did not access sealed PhreshPhish or PhishTank evaluation cohorts. Training approval remains pending; training was not performed; production enablement was not changed.
+The audit compared PhiUSIIL with pinned V5 development sources only. It did not access sealed PhreshPhish or PhishTank evaluation cohorts. Abhinav Kumar recorded approval for V6 development/training only on 2026-12-07. Production enablement was not changed.
 
 ## Human review checklist
 - [ ] Verify CC BY 4.0 license and attribution for the exact downloaded archive.
@@ -41,7 +41,7 @@ The audit compared PhiUSIIL with pinned V5 development sources only. It did not 
 - [ ] Confirm sealed V5 external cohorts remain untouched and evaluation-only.
 - [ ] Confirm approval, if granted, is for V6 development only—not production release.
 
-## Human decision — intentionally pending
+## Human decision — recorded
 - Reviewer: **Abhinav Kumar**
 - Review date: **2026-12-07**
 - Decision: **APPROVE_FOR_V6_DEVELOPMENT_ONLY**
