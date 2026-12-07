@@ -84,6 +84,7 @@ or CI success must never approve or enable production inference.
 
 ## Current state
 
-The PhiUSIIL audit completed successfully, but human dataset approval is pending.
-No V6 model has been trained. These documents do not modify the live API, frontend,
-V5 model, release flags, or production scanner.
+The PhiUSIIL audit and development-only human approval are recorded. The V6 URL-only
+training pipeline and regression tests are implemented; no V6 model training has been
+run yet. Production flags, live API, frontend, V5 model, and production scanner remain
+unchanged.
