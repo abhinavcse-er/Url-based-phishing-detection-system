@@ -1,6 +1,6 @@
 # PhishGuard V6 grouped-pipeline implementation specification
 
-Status: **DESIGN ONLY — no model training is authorized by this document.**
+Status: **IMPLEMENTED — development training has not yet been run.**
 
 ## Input contract
 - Read the approved PhiUSIIL manifest and exact audited archive only after manual dataset approval is recorded.
@@ -38,7 +38,7 @@ Before fitting, assert:
 - Row, class, and group counts are written to a machine-readable split report.
 
 ## Feature/model experiment boundary
-Implement a versioned URL-only feature schema. Compare predeclared candidates:
+Implemented in `train_model_v6.py` with versioned URL-only features and regression tests. Compare predeclared candidates:
 1. Character n-gram text baseline.
 2. Host/path/query component-aware text representation.
 3. Hybrid text plus URL-intrinsic structured features.
