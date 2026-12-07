@@ -1,0 +1,38 @@
+name: V6 development pipeline checks
+
+on:
+  push:
+    branches:
+      - ml-model-v6-development
+    paths:
+      - 'train_model_v6.py'
+      - 'tests/test_model_v6.py'
+      - 'train_model_v5.py'
+      - 'train_model_v4.py'
+      - 'url_features.py'
+      - '.github/workflows/v6-development-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ml-model-v6-development
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+      - name: Compile V6 pipeline
+        run: python -m compileall -q train_model_v6.py train_model_v5.py train_model_v4.py
+      - name: Run regression and V6 feature tests
+        run: python -m unittest discover -s tests -v
